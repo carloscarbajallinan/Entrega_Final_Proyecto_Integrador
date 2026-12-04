@@ -1,0 +1,266 @@
+{
+  "resumen_limpieza": {
+    "filas_entrada_crudas": 500000,
+    "duplicados_fantasma_eliminados": 1167,
+    "filas_post_deduplicacion": 498833,
+    "canales_no_comerciales_excluidos": 158627,
+    "filas_salida_comerciales_limpias": 340206,
+    "clase_documento_nc_estandarizadas": 487,
+    "marca_sku_corregidas": 1089,
+    "descuento_nulos_imputados": 8649,
+    "segmento_canal_nulos_imputados": 9116,
+    "textos_nulos_imputados": 729,
+    "venta_neta_total_crudas": 120490536.16,
+    "venta_neta_comercial_limpia": 108993179.06
+  },
+  "indicadores_linea": [
+    {
+      "linea": "CERVEZAS",
+      "transacciones": 94740,
+      "cajas_totales": 690679,
+      "venta_neta": 71808580.12,
+      "ticket_promedio": 757.95,
+      "cajas_promedio": 7.29,
+      "participacion_%": 65.88
+    },
+    {
+      "linea": "BEBIDAS CARBONATADAS",
+      "transacciones": 171940,
+      "cajas_totales": 664660,
+      "venta_neta": 27794008.4,
+      "ticket_promedio": 161.65,
+      "cajas_promedio": 3.87,
+      "participacion_%": 25.5
+    },
+    {
+      "linea": "AGUA EMBOTELLADA",
+      "transacciones": 73526,
+      "cajas_totales": 545427,
+      "venta_neta": 9390590.54,
+      "ticket_promedio": 127.72,
+      "cajas_promedio": 7.42,
+      "participacion_%": 8.62
+    }
+  ],
+  "indicadores_zona": [
+    {
+      "region": "ZONA 03",
+      "transacciones": 130448,
+      "cajas_totales": 783188,
+      "venta_neta": 51813999.56,
+      "prop_pedido_grande": 11.6,
+      "participacion_%": 47.54
+    },
+    {
+      "region": "ZONA 01",
+      "transacciones": 124377,
+      "cajas_totales": 674918,
+      "venta_neta": 42268135.64,
+      "prop_pedido_grande": 9.59,
+      "participacion_%": 38.78
+    },
+    {
+      "region": "ZONA 06",
+      "transacciones": 31416,
+      "cajas_totales": 99025,
+      "venta_neta": 6492724.48,
+      "prop_pedido_grande": 6.95,
+      "participacion_%": 5.96
+    },
+    {
+      "region": "ZONA 04",
+      "transacciones": 20471,
+      "cajas_totales": 81344,
+      "venta_neta": 4667001.9,
+      "prop_pedido_grande": 9.18,
+      "participacion_%": 4.28
+    },
+    {
+      "region": "ZONA 02",
+      "transacciones": 29251,
+      "cajas_totales": 254790,
+      "venta_neta": 3748528.72,
+      "prop_pedido_grande": 19.57,
+      "participacion_%": 3.44
+    },
+    {
+      "region": "ZONA 07",
+      "transacciones": 45,
+      "cajas_totales": 79,
+      "venta_neta": 4404.21,
+      "prop_pedido_grande": 0.0,
+      "participacion_%": 0.0
+    },
+    {
+      "region": "ZONA 08",
+      "transacciones": 1,
+      "cajas_totales": 1,
+      "venta_neta": 0.0,
+      "prop_pedido_grande": 0.0,
+      "participacion_%": 0.0
+    },
+    {
+      "region": "ZONA 05",
+      "transacciones": 4197,
+      "cajas_totales": 7421,
+      "venta_neta": -1615.45,
+      "prop_pedido_grande": 1.12,
+      "participacion_%": -0.0
+    }
+  ],
+  "modelo": {
+    "mejores_parametros": {
+      "preparacion__columnas__num__escalar": "passthrough",
+      "preparacion__rel_ticket__grupo": "region"
+    },
+    "roc_auc_cv_mean": 0.6944,
+    "roc_auc_cv_std": 0.0152,
+    "roc_auc_linea_base": 0.5,
+    "roc_auc_test": 0.7035,
+    "recall_recompradores_test": 0.6405,
+    "matriz_confusion_test": [
+      [
+        2677,
+        1380
+      ],
+      [
+        339,
+        604
+      ]
+    ],
+    "lift_top_10pct": 2.45,
+    "lift_top_20pct": 2.06,
+    "captura_top_20pct": 41.25,
+    "tabla_deciles": [
+      {
+        "decil": 1,
+        "clientes": 500,
+        "recompradores": 231,
+        "tasa_recompra": 0.462,
+        "recompradores_acum": 231,
+        "pct_recompradores_capturados": 24.5,
+        "lift": 2.45
+      },
+      {
+        "decil": 2,
+        "clientes": 500,
+        "recompradores": 158,
+        "tasa_recompra": 0.316,
+        "recompradores_acum": 389,
+        "pct_recompradores_capturados": 41.25,
+        "lift": 1.68
+      },
+      {
+        "decil": 3,
+        "clientes": 500,
+        "recompradores": 121,
+        "tasa_recompra": 0.242,
+        "recompradores_acum": 510,
+        "pct_recompradores_capturados": 54.08,
+        "lift": 1.28
+      },
+      {
+        "decil": 4,
+        "clientes": 500,
+        "recompradores": 99,
+        "tasa_recompra": 0.198,
+        "recompradores_acum": 609,
+        "pct_recompradores_capturados": 64.58,
+        "lift": 1.05
+      },
+      {
+        "decil": 5,
+        "clientes": 500,
+        "recompradores": 82,
+        "tasa_recompra": 0.164,
+        "recompradores_acum": 691,
+        "pct_recompradores_capturados": 73.28,
+        "lift": 0.87
+      },
+      {
+        "decil": 6,
+        "clientes": 500,
+        "recompradores": 68,
+        "tasa_recompra": 0.136,
+        "recompradores_acum": 759,
+        "pct_recompradores_capturados": 80.49,
+        "lift": 0.72
+      },
+      {
+        "decil": 7,
+        "clientes": 500,
+        "recompradores": 54,
+        "tasa_recompra": 0.108,
+        "recompradores_acum": 813,
+        "pct_recompradores_capturados": 86.21,
+        "lift": 0.57
+      },
+      {
+        "decil": 8,
+        "clientes": 500,
+        "recompradores": 55,
+        "tasa_recompra": 0.11,
+        "recompradores_acum": 868,
+        "pct_recompradores_capturados": 92.05,
+        "lift": 0.58
+      },
+      {
+        "decil": 9,
+        "clientes": 500,
+        "recompradores": 42,
+        "tasa_recompra": 0.084,
+        "recompradores_acum": 910,
+        "pct_recompradores_capturados": 96.5,
+        "lift": 0.45
+      },
+      {
+        "decil": 10,
+        "clientes": 500,
+        "recompradores": 33,
+        "tasa_recompra": 0.066,
+        "recompradores_acum": 943,
+        "pct_recompradores_capturados": 100.0,
+        "lift": 0.35
+      }
+    ]
+  },
+  "sensibilidad_horizontes": [
+    {
+      "horizonte_dias": 3,
+      "clientes_activos": 49970,
+      "recompradores": 4785,
+      "tasa_recompra_pct": 9.58
+    },
+    {
+      "horizonte_dias": 5,
+      "clientes_activos": 49970,
+      "recompradores": 7173,
+      "tasa_recompra_pct": 14.35
+    },
+    {
+      "horizonte_dias": 7,
+      "clientes_activos": 49970,
+      "recompradores": 9424,
+      "tasa_recompra_pct": 18.86
+    },
+    {
+      "horizonte_dias": 10,
+      "clientes_activos": 49970,
+      "recompradores": 12796,
+      "tasa_recompra_pct": 25.61
+    },
+    {
+      "horizonte_dias": 15,
+      "clientes_activos": 49970,
+      "recompradores": 16787,
+      "tasa_recompra_pct": 33.59
+    },
+    {
+      "horizonte_dias": 30,
+      "clientes_activos": 49970,
+      "recompradores": 22226,
+      "tasa_recompra_pct": 44.48
+    }
+  ],
+  "tiempo_total_seg": 68.88
+}

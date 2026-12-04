@@ -1,0 +1,14 @@
+{
+  "pandas": "3.1.1",
+  "scikit-learn": "1.9.1",
+  "joblib": "1.6.0",
+  "numpy": "2.4.6",
+  "roc_auc_cv_mean": 0.6944,
+  "roc_auc_cv_std": 0.0152,
+  "roc_auc_prueba": 0.7035,
+  "roc_auc_linea_base": 0.5,
+  "recall_recompradores": 0.6405,
+  "lift_top_10pct": 2.45,
+  "lift_top_20pct": 2.06,
+  "captura_top_20pct": 41.25
+}

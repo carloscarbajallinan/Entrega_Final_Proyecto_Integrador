@@ -1,0 +1,26 @@
+# Registro de Uso de Inteligencia Artificial (`registro_ia.md`)
+**Curso:** Fundamentos de Programación (662701) — Maestría en Ciencia de Datos para los Negocios (Universidad de Lima)  
+**Caso:** Distribuidora de Bebidas Embotelladas — Panamá (Ene–Jun 2024)  
+**Integrantes:** Enrique Miranda Valencia · Alvaro Paolo Ruiz · Rodrigo Paredes Espinoza · Carlos Francisco Carbajal Liñan
+
+---
+
+## 1. Registro de Intervenciones (IA como Asistente y como Componente)
+
+| Fecha | Herramienta | Propósito | Prompt (resumen) | Respuesta (resumen) | Verificación realizada | Corrección aplicada |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| 2026-11-16 | Asistente IA (Antigravity / Gemini) | Limpieza reproducible y cuadratura contable (`transformaciones.py`) | Encapsular la limpieza del Avance 2 e integrar 4 fuentes externas con `validate="many_to_one"`. | Propuso `limpiar_ventas()` y cruces `pd.merge()`, pero con `groupby.transform` lento (133 s) y sin limpiar comas en población W2. | `assert len == 340,206` y `venta_neta == 108,993,179.06`; perfilado de tiempos de ejecución. | Se vectorizó la detección de duplicados fantasma en cero (0.51 s) y se agregó casteo numérico en `scrapear_demografia_web()`. |
+| 2026-11-16 | Asistente IA (Antigravity / Gemini) | Cohorte de clientes sin fuga temporal (`construir_cohorte_recompra_cliente`) | Diseñar cohorte para predecir recompra a 7 días al corte `2024-04-15` sin Data Leakage. | Sugirió calcular recencia y pedidos sobre todo el semestre y luego filtrar por la ventana de 7 días. | Auditoría lógica de Fuga Tipo 1: usar mayo/junio en $X$ filtraba el futuro al entrenamiento. | Se aisló `hist <= 2024-04-15` para $X$ y `(2024-04-15, 2024-04-22]` para $y$; `assert (recencia_dias >= 0).all()`. |
+| 2026-11-16 | Asistente IA (Antigravity / Gemini) | Transformador propio `MedianaPorGrupo` y `GridSearchCV` (`atributos.py`) | Crear transformador con `fit`/`transform` que alterne `grupo` entre `'tipo_negocio'` y `'region'`. | Nombró la columna de salida según el grupo (`ticket_rel_tipo_negocio`), rompiendo el paso siguiente en `GridSearchCV`. | Al correr `GridSearchCV` en el pliegue 1 falló con `KeyError` al cambiar a `'region'`. | Se fijó el nombre de salida `f"{self.columna}_rel"` y se añadió `.fillna(self.global_)` para categorías nuevas. |
+| 2026-11-16 | Asistente IA (Antigravity / Gemini) | Métricas comerciales ante desbalance (`preparar.py`) | Optimizar el pipeline de clasificación binaria con `cross_val_score` y `GridSearchCV`. | Usó `scoring="accuracy"` por defecto (81.68% vs. 81.14% Dummy), prediciendo casi solo ceros. | Matriz de confusión reveló Recall de clase 1 cercano a 5% por desbalance 81.14% / 18.86%. | Se configuró `class_weight="balanced"`, `scoring="roc_auc"` (`0.7035` Test, `64.05%` Recall) y Tabla de Deciles/Lift (`2.06x` Top 20%). |
+| 2026-12-03 | Asistente IA + Componente en `insights.py` | Generación automática de informe gerencial verificable (`informe.py`) | Diseñar prompt de 5 partes con JSON agregado (sin IDs de clientes) y verificar automáticamente las cifras del resumen. | Generó el flujo `construir_prompt_insights()` + `verificar_resumen_ia()`, pero en `preparar.py` usó formato `$%,.2f` incompatible con `logging` clásico. | Ejecución real de `preparar.py`, `informe.py --mes 2024-06` y pruebas unitarias en `pytest` (incluyendo caso con cifra inventada `999999.0`). | Se corrigió el formato de log a `$%s` con `f"{...:,.2f}"`, se validó `verificar_resumen_ia()` rechazando cifras no presentes en `hallazgos` y activando respaldo determinista. |
+
+---
+
+## 2. Reflexión del Equipo
+
+La experiencia de integrar inteligencia artificial tanto en el desarrollo del código (**asistente**) como dentro del flujo automático de reportería (**componente**) dejó tres aprendizajes centrales para el equipo:
+
+1. **En qué ayudó la IA:** Aceleró notablemente la refactorización de un notebook monolítico de 57 celdas hacia una arquitectura modular en Python (`extraccion.py`, `transformaciones.py`, `atributos.py`, `preparar.py`, `insights.py`, `informe.py`), la escritura de pruebas automatizadas con `pytest` y la estandarización de salidas ejecutables en Markdown, HTML y PDF.
+2. **En qué se equivocó:** Tendió a proponer soluciones ingenuas o metodológicamente peligrosas cuando no se restringía el contexto: propuso calcular métricas con datos futuros (fuga temporal), optimizar por `accuracy` en una cartera desbalanceada (81% vs 19%), acoplar nombres de columnas dinámicos que rompían `GridSearchCV` y utilizar sintaxis de f-string dentro de `logging`. Como componente redactor, los modelos de lenguaje también pueden inventar o redondear cifras si no se los restringe a un JSON estricto.
+3. **Qué aprendió el equipo a verificar:** Ninguna salida de IA se acepta por apariencia sintáctica. Todo código y cifra requiere **verificación determinista**: aserciones contables (`340,206` filas y `$108,993,179.06`), pruebas unitarias con `pytest`, validación cruzada contra línea base (`DummyClassifier`) y, en el caso de resúmenes ejecutivos generados por IA, un filtro programático (`verificar_resumen_ia`) que coteja cada número citado contra la tabla calculada por pandas antes de mostrarlo a gerencia, manteniendo siempre una plantilla determinista de respaldo y excluyendo datos personales o claves del prompt.

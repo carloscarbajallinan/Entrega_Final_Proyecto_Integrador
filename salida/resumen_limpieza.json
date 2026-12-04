@@ -1,0 +1,14 @@
+{
+  "filas_entrada_crudas": 500000,
+  "duplicados_fantasma_eliminados": 1167,
+  "filas_post_deduplicacion": 498833,
+  "canales_no_comerciales_excluidos": 158627,
+  "filas_salida_comerciales_limpias": 340206,
+  "clase_documento_nc_estandarizadas": 487,
+  "marca_sku_corregidas": 1089,
+  "descuento_nulos_imputados": 8649,
+  "segmento_canal_nulos_imputados": 9116,
+  "textos_nulos_imputados": 729,
+  "venta_neta_total_crudas": 120490536.16,
+  "venta_neta_comercial_limpia": 108993179.06
+}

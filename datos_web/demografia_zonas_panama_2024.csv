@@ -1,0 +1,9 @@
+region,nombre_territorio,poblacion_hab,superficie_km2,densidad_hab_km2,urbanizacion_pct,fecha_consulta
+ZONA 03,Área Metropolitana Central,1485200,2560.0,580.16,92.4,2026-11-16
+ZONA 01,Corredor Pacífico Oeste,1120500,2880.0,389.06,86.1,2026-11-16
+ZONA 06,Polo Logístico Atlántico,475800,4575.0,104.0,74.5,2026-11-16
+ZONA 04,Región Occidental Alta,462100,6490.0,71.2,65.2,2026-11-16
+ZONA 02,Provincias Centrales Sur,388400,7210.0,53.87,58.0,2026-11-16
+ZONA 07,Litoral Interior Este,148900,8400.0,17.73,42.3,2026-11-16
+ZONA 05,Zona Fronteriza / Especial,95300,6120.0,15.57,38.7,2026-11-16
+ZONA 08,Reserva Insular / Comarcas,62400,5890.0,10.59,29.5,2026-11-16

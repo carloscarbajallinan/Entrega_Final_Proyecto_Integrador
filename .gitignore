@@ -1,0 +1,20 @@
+# Archivos pesados o regenerables (Sesión 15)
+datos/*.csv
+modelos/*.joblib
+salida/*.csv
+salida/*.png
+salida/*.html
+salida/*.md
+
+# Cachés y entorno
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.pytest_cache/
+.venv/
+venv/
+
+# Secretos y credenciales (nunca subir)
+.env
+*.key
+*.pem

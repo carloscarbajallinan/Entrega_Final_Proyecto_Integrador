@@ -1,0 +1,119 @@
+{
+  "caso": "Distribuidora de Bebidas Embotelladas Panamá - Propensión de Recompra B2B Multi-Horizonte",
+  "curso": "Fundamentos de Programación (662701) - Maestría en Ciencia de Datos para los Negocios (Ulima)",
+  "entrega": "Entrega Final - Proyecto Integrador",
+  "autores": [
+    "Enrique Miranda Valencia",
+    "Alvaro Paolo Ruiz",
+    "Rodrigo Paredes Espinoza",
+    "Carlos Francisco Carbajal Liñan"
+  ],
+  "metrica_optimizacion": "roc_auc",
+  "rutas": {
+    "carpeta_datos": "datos",
+    "datos_ventas": "datos/bbdd_ventas.csv",
+    "carpeta_api": "datos_api",
+    "carpeta_web": "datos_web",
+    "carpeta_modelos": "modelos",
+    "carpeta_salida": "salida",
+    "instantanea_clima_csv": "datos_api/clima_panama_2024.csv",
+    "instantanea_clima_json": "datos_api/open_meteo_panama_2024.json",
+    "instantanea_feriados_csv": "datos_web/feriados_panama_2024.csv",
+    "instantanea_feriados_html": "datos_web/feriados_panama_2024.html",
+    "instantanea_demografia_csv": "datos_web/demografia_zonas_panama_2024.csv",
+    "instantanea_demografia_html": "datos_web/demografia_zonas_panama_2024.html",
+    "instantanea_indicadores_csv": "datos_web/indicadores_mensuales_panama_2024.csv",
+    "instantanea_indicadores_html": "datos_web/indicadores_mensuales_panama_2024.html",
+    "ruta_pipeline_final": "modelos/pipeline_recompra_clientes.joblib",
+    "ruta_versiones": "modelos/versiones.json",
+    "ruta_cohorte": "salida/cohorte_clientes.csv",
+    "ruta_metricas": "salida/metricas_modelo.json",
+    "ruta_resumen_limpieza": "salida/resumen_limpieza.json"
+  },
+  "controles_calidad": {
+    "filas_crudas_esperadas": 500000,
+    "duplicados_fantasma_esperados": 1167,
+    "filas_no_comerciales_excluidas": 158627,
+    "filas_limpias_comerciales": 340206,
+    "venta_neta_comercial_control": 108993179.06,
+    "canales_excluidos": ["CONTROL INTERNO", "INTERCOMPANY"]
+  },
+  "parametros_cohorte": {
+    "fecha_corte": "2024-04-15",
+    "ventana_dias": 7,
+    "dias_actividad_previa": 45,
+    "horizontes_sensibilidad": [3, 5, 7, 10, 15, 30]
+  },
+  "parametros_particion": {
+    "semilla": 42,
+    "test_size": 0.25,
+    "pliegues_cv": 5,
+    "tamano_muestra_modelado": 20000
+  },
+  "parametros_insights": {
+    "mes_por_defecto": "2024-06",
+    "umbral_z_atipico": 2.0,
+    "top_hallazgos": 5,
+    "proveedor_ia": "gemini-2.5-flash"
+  },
+  "definicion_variables": {
+    "objetivo": "recompra_target",
+    "definicion_objetivo": "1 si el cliente emitió al menos una factura en la ventana futura de 7 días (2024-04-16 a 2024-04-22), 0 si no recompró",
+    "identificadores": ["codigo_cliente"],
+    "descartadas_por_fuga": [
+      "primera_compra",
+      "ultima_compra",
+      "recompra_7d",
+      "pedidos_con_lluvia",
+      "pedidos_en_feriado",
+      "ipc_bebidas",
+      "turistas_miles"
+    ],
+    "categoricas": ["region", "tipo_negocio", "segmento_canal"],
+    "numericas_rfm": [
+      "recencia_dias",
+      "antiguedad_dias",
+      "n_pedidos",
+      "cajas_totales",
+      "venta_total",
+      "ticket_promedio",
+      "cajas_por_pedido",
+      "pct_cerveza",
+      "frecuencia_semanal"
+    ],
+    "numericas_externas": [
+      "densidad_hab_km2",
+      "pct_compras_lluvia",
+      "compras_en_feriado"
+    ],
+    "numericas_contexto": [
+      "es_cliente_antiguo",
+      "compra_frecuente",
+      "en_riesgo_inactividad",
+      "cajas_por_dia_activo",
+      "ticket_por_caja"
+    ],
+    "numericas_con_estado": ["ticket_promedio_rel"],
+    "numericas": [
+      "recencia_dias",
+      "antiguedad_dias",
+      "n_pedidos",
+      "cajas_totales",
+      "venta_total",
+      "ticket_promedio",
+      "cajas_por_pedido",
+      "pct_cerveza",
+      "frecuencia_semanal",
+      "densidad_hab_km2",
+      "pct_compras_lluvia",
+      "compras_en_feriado",
+      "es_cliente_antiguo",
+      "compra_frecuente",
+      "en_riesgo_inactividad",
+      "cajas_por_dia_activo",
+      "ticket_por_caja",
+      "ticket_promedio_rel"
+    ],
+    "ordinales": {}
+  }
+}

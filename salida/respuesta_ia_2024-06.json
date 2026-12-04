@@ -1,0 +1,16 @@
+{
+  "origen": "plantilla_verificada",
+  "resumen": "En 2024-06, la venta neta comercial alcanzó 6,227,925.96 USD (una variación de -23.49% frente a 2024-05 y -65.72% respecto al promedio semestral de 18,165,529.84 USD). En el acumulado del semestre (108,993,179.06 USD), CERVEZAS lideró con 65.88% de participación y las dos primeras zonas concentraron el 86.32% del ingreso. El modelo predictivo de recompra a 7 días obtuvo un ROC-AUC de 0.7035 en prueba y un Lift de 2.06x en el top 20%.",
+  "cifras_usadas": [
+    6227925.96,
+    18165529.84,
+    108993179.06,
+    65.88,
+    86.32,
+    0.7035,
+    2.06,
+    41.25
+  ],
+  "recomendacion": "Priorizar la gestión de preventa sobre el 20% superior de clientes con mayor propensión de recompra (captura 41.25% de las recompras reales) y auditar las devoluciones en ZONA 05.",
+  "cifras_no_verificadas": []
+}
