@@ -88,12 +88,33 @@ def construir_markdown_informe(hallazgos, narrativa, graficos):
         f"- **Días atípicos (calendario completo de {ati['total_dias_calendario']} días):** **{ati['cantidad_dias_atipicos']}** días superan |z| > 2.0 "
         f"(incluyendo {ati['dias_sin_venta']} días sin facturación).",
         "",
+    ]
+
+    df_mes_fmt = df_mes.copy()
+    df_mes_fmt["venta_neta"] = df_mes_fmt["venta_neta"].map(lambda x: f"${x:,.2f}")
+    df_mes_fmt["pedidos"] = df_mes_fmt["pedidos"].map(lambda x: f"{int(x):,}")
+    df_mes_fmt["transacciones"] = df_mes_fmt["transacciones"].map(lambda x: f"{int(x):,}")
+    df_mes_fmt["cajas"] = df_mes_fmt["cajas"].map(lambda x: f"{int(x):,}")
+    df_mes_fmt["var_mes_pct"] = df_mes_fmt["var_mes_pct"].map(lambda x: "-" if pd.isna(x) else f"{x:+.2f}%")
+    df_mes_fmt["vs_promedio_pct"] = df_mes_fmt["vs_promedio_pct"].map(lambda x: f"{x:+.2f}%")
+
+    df_lin_fmt = df_lin.copy()
+    df_lin_fmt["venta_neta"] = df_lin_fmt["venta_neta"].map(lambda x: f"${x:,.2f}")
+    df_lin_fmt["transacciones"] = df_lin_fmt["transacciones"].map(lambda x: f"{int(x):,}")
+    df_lin_fmt["participacion_pct"] = df_lin_fmt["participacion_pct"].map(lambda x: f"{x:.2f}%")
+
+    df_zon_fmt = df_zon.copy()
+    df_zon_fmt["venta_neta"] = df_zon_fmt["venta_neta"].map(lambda x: f"${x:,.2f}")
+    df_zon_fmt["transacciones"] = df_zon_fmt["transacciones"].map(lambda x: f"{int(x):,}")
+    df_zon_fmt["participacion_pct"] = df_zon_fmt["participacion_pct"].map(lambda x: f"{x:.2f}%")
+
+    lineas_md += [
         "## 3. Evolución Mensual y Desglose por Línea / Zona",
-        df_mes.to_markdown(index=False),
+        df_mes_fmt.to_markdown(index=False),
         "",
-        df_lin.to_markdown(index=False),
+        df_lin_fmt.to_markdown(index=False),
         "",
-        df_zon.to_markdown(index=False),
+        df_zon_fmt.to_markdown(index=False),
         "",
     ]
 
