@@ -1,9 +1,9 @@
-2026-12-03 15:53:10,760 | INFO    | preparar | 1/5 Cargando ventas crudas desde C:\Users\LENOVO\.gemini\antigravity\scratch\Entrega_Final_Proyecto_Integrador\datos\bbdd_ventas.csv
-2026-12-03 15:53:18,146 | INFO    | preparar | Limpieza validada: 340206 filas comerciales | Venta neta: $108,993,179.06
-2026-12-03 15:53:18,165 | INFO    | preparar | 2/5 Integrando 4 fuentes externas (actualizar=False)
-2026-12-03 15:53:18,842 | INFO    | preparar | Integración completada: shape=(340206, 61)
-2026-12-03 15:53:18,843 | INFO    | preparar | 3/5 Construyendo cohorte B2B al corte 2024-04-15 (H=7 días)
-2026-12-03 15:53:20,240 | INFO    | preparar | Cohorte guardada en C:\Users\LENOVO\.gemini\antigravity\scratch\Entrega_Final_Proyecto_Integrador\salida\cohorte_clientes.csv (49970 clientes activos, tasa recompra=18.86%)
-2026-12-03 15:53:20,596 | INFO    | preparar | 4/5 Ejecutando validación cruzada (5 folds, scoring=roc_auc) y GridSearchCV...
-2026-12-03 15:54:19,452 | INFO    | preparar | 5/5 Serializando pipeline y guardando métricas...
-2026-12-03 15:54:19,640 | INFO    | preparar | Proceso completado en 68.88 s | ROC-AUC Test=0.7035 | Recall=64.05% | Lift Top20=2.06x
+2026-12-07 22:50:40,581 | INFO    | preparar | 1/5 Cargando ventas crudas desde C:\Users\LENOVO\.gemini\antigravity\scratch\Entrega_Final_Proyecto_Integrador\datos\bbdd_ventas.csv
+2026-12-07 22:50:46,904 | INFO    | preparar | Limpieza validada: 340206 filas comerciales | Venta neta: $108,993,179.06
+2026-12-07 22:50:46,904 | INFO    | preparar | 2/5 Integrando 4 fuentes externas (actualizar=False)
+2026-12-07 22:50:47,614 | INFO    | preparar | Integración completada: shape=(340206, 61)
+2026-12-07 22:50:47,615 | INFO    | preparar | 3/5 Construyendo cohorte B2B al corte 2024-04-15 (H=7 días)
+2026-12-07 22:50:49,234 | INFO    | preparar | Cohorte guardada en C:\Users\LENOVO\.gemini\antigravity\scratch\Entrega_Final_Proyecto_Integrador\salida\cohorte_clientes.csv (49970 clientes activos, tasa recompra=18.86%)
+2026-12-07 22:50:49,427 | INFO    | preparar | 4/5 Ejecutando validación cruzada (5 folds, scoring=roc_auc) y GridSearchCV...
+2026-12-07 22:51:53,501 | INFO    | preparar | 5/5 Serializando pipeline y guardando métricas...
+2026-12-07 22:51:53,778 | INFO    | preparar | Proceso completado en 73.19 s | ROC-AUC Test=0.7035 | Recall=64.05% | Lift Top20=2.06x
